@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.Net;
 using WebApplication1.Models;
 
 namespace WebApplication1.Controllers
@@ -7,17 +8,24 @@ namespace WebApplication1.Controllers
     {
         public IActionResult Index()
         {
-            var ProfileModel = new CarlProfile
-            {
-                Fullname = "Carl Gabriel B. Briones",
-                Address = "52 Masikap Street, Barangay Pinyahan, Quezon City",
-                ContactNumber = "09981891975",
-                DateOfBirth = new DateTime(2004, 12, 31),
-                Email = "carlbriones55@gmail.com",
-                Course = "Computer Science",
-                GithubLink = "https://github.com/Praclings"
-            };
-            return View(ProfileModel);
+            ProfileModel info = new ProfileModel(); 
+            info.firstName = "Kyle";
+            info.lastName = "Calixto";
+            info.sex = "M";
+            info.size = "Medium";
+            info.weight = "143lbs";
+            info.eyes = "Two";
+            info.issueDate = new DateOnly(2024, 03, 29);
+            info.licenseNum = "N3V43R3XP1RE";
+            info.expiration = "never";
+            info.address = "69 OLD PLUMLEE BLVD SPRINGFIELD, IL 622701";
+
+            ViewData["anything daw"] = "Welcome " + info.firstName + "! Presenting: Driver's License.";
+
+            return View(info);
         }
+
+
+
     }
 }
